@@ -82,15 +82,68 @@
           }, 180);
         });
       };
-      setInterval(() => {
+setInterval(() => {
         offset = (offset + 1) % catImgs.length;
         paintStack();
       }, 3000);
     }
+
+    // D. Hero 0.5x Parallax + Progressive Blur Curtain (All Screens)
+    const heroSection = $(".hero-section");
+    const heroFrame = $(".hero-frame");
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (heroSection && heroFrame && !reduceMotion) {
+      const PARALLAX_SPEED = 0.5; // Hero moves up under header at half the body's speed
+      const MAX_BLUR_PX = 10;     // Capped at 10px for smooth mobile GPU performance
+      const MAX_SCALE = 0.06;     // Subtle zoom hides soft blur fringes at frame edges
+
+      let heroHeight = heroFrame.offsetHeight || 1;
+      let ticking = false;
+      let wasPastHero = false;
+
+      const updateHeroScroll = () => {
+        ticking = false;
+        // Clamp >= 0 so iOS Safari rubber-band overscroll never creates negative blur
+        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+
+        if (y >= heroHeight) {
+          if (wasPastHero) return; // Zero GPU/DOM work while browsing categories below
+          wasPastHero = true;
+        } else {
+          wasPastHero = false;
+        }
+
+        const clampedY = Math.min(y, heroHeight);
+        const progress = clampedY / heroHeight;
+
+        heroFrame.style.setProperty("--hero-y", `${(clampedY * PARALLAX_SPEED).toFixed(1)}px`);
+        heroFrame.style.setProperty("--hero-blur", `${(progress * MAX_BLUR_PX).toFixed(1)}px`);
+        heroFrame.style.setProperty("--hero-scale", (1 + progress * MAX_SCALE).toFixed(4));
+        heroFrame.style.setProperty("--hero-dots-opacity", Math.max(0, 1 - progress * 2.2).toFixed(2));
+      };
+
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateHeroScroll);
+        }
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", () => {
+        heroHeight = heroFrame.offsetHeight || 1;
+        wasPastHero = false;
+        updateHeroScroll();
+      });
+
+      // Apply immediately in case browser restored a mid-page scroll position
+      updateHeroScroll();
+    }
   }
 
   // ==========================================================================
-  // 2. CATEGORY & SHOP ALL PAGES (Filters, Search & Auto-Scroll to Results)
+  // 2. CATEGORY & SHOP ALL PAGES (Filters, Search & Auto-Scroll to Results) 2. CATEGORY & SHOP ALL PAGES (Filters, Search & Auto-Scroll to Results)
   // ==========================================================================
   function initCatalogPage(page) {
     const { $, $$, Catalog, Store, CardUI, Search, Filters, smoothScrollTo, escapeHtml } = window.TGZ;

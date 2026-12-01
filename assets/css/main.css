@@ -1232,10 +1232,12 @@ button {
  * ============================================================================ */
 .hero-section {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1240px;
-  margin: -15px auto;
+  margin: 0 auto;
   padding: 0;
+  overflow: hidden; /* Clips the descending parallax hero cleanly at the body's top edge */
 }
 
 @media (min-width: 768px) {
@@ -1253,6 +1255,8 @@ button {
   border-radius: 0;
   overflow: hidden;
   background: var(--surface);
+  transform: translate3d(0, var(--hero-y, 0px), 0);
+  will-change: transform;
 }
 
 @media (min-width: 768px) {
@@ -1278,6 +1282,9 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(var(--hero-scale, 1));
+  filter: blur(var(--hero-blur, 0px));
+  will-change: transform, filter;
 }
 
 .hero-dots {
@@ -1292,6 +1299,8 @@ button {
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(8px);
+  opacity: var(--hero-dots-opacity, 1);
+  will-change: opacity;
 }
 
 .hero-dot {
@@ -1307,9 +1316,18 @@ button {
   background: var(--pink);
 }
 
-/* Shop by CATEGORIES */
+/* Shop by CATEGORIES (Rises cleanly over the hero section) */
 .welcome-cats {
+  position: relative;
+  z-index: 2;
   padding: 34px 0 40px;
+}
+
+/* Accessibility: disable scroll motion/blur for users who opt out */
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame { transform: none !important; }
+  .hero-slide img { transform: none !important; filter: none !important; }
+  .hero-dots { opacity: 1 !important; }
 }
 
 .section-heading {
