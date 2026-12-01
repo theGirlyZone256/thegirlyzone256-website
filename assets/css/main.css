@@ -1234,8 +1234,8 @@ button {
   position: relative;
   width: 100%;
   max-width: 1240px;
-  margin: 12px auto 0;
-  padding: 0 16px;
+  margin: -15px auto;
+  padding: 0;
 }
 
 @media (min-width: 768px) {
@@ -1250,7 +1250,7 @@ button {
   width: 100%;
   aspect-ratio: 3 / 4; /* Locked 3:4 on mobile */
   max-height: 74vh;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
   background: var(--surface);
 }
@@ -1259,6 +1259,7 @@ button {
   .hero-frame {
     aspect-ratio: 16 / 9;
     max-height: 540px;
+    border-radius: var(--radius-lg);
   }
 }
 
