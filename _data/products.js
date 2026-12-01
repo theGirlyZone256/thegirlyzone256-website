@@ -783,6 +783,18 @@ const rawProducts = [
       ["Pixelated Grey", "#2f2e37", ["00", "01", "02"]]
     ]
   },
+  {
+    id: 65,
+    title: "Leopard Jumpsuit",
+    desc: "Soft stretch cotton hugging your curves for a bold stance.",
+    price: 50000,
+    pinned: 3,
+    taxonomy: ["others", "jumpsuits"],
+    vibes: [["elegant", "romantic"], ["party", "casual"]],
+    colors: [
+      ["Spotted Brown", "#d7a77d", ["00", "01", "02", "03", "04"]]
+    ]
+  },
 
 
 ];
