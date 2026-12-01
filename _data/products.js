@@ -788,11 +788,26 @@ const rawProducts = [
     title: "Leopard Jumpsuit",
     desc: "Soft stretch cotton hugging your curves for a bold stance.",
     price: 50000,
-    pinned: 3,
     taxonomy: ["others", "jumpsuits"],
     vibes: [["elegant", "romantic"], ["party", "casual"]],
     colors: [
       ["Spotted Brown", "#d7a77d", ["00", "01", "02", "03", "04"]]
+    ]
+  },
+    {
+    id: 66,
+    title: "Quilted Chain Flap Handbag",
+    desc: "Soft quilted faux leather with sparkling chains for classy elegance.",
+    price: 50000,
+    taxonomy: ["bags", "hand-bag"],
+    pinned: true,
+    vibes: [["free"], ["date", "casual"]],
+    sizes: ["S"],
+    colors: [
+      ["Steel Blue", "#607eb4", ["01"]],
+      ["Warm Taupe Brown", "#6b4d47", ["00"]],
+      ["Glamour White", "#fffbec", ["02"]],
+      ["Obsidian Blue", "#2e3549", ["03"]]
     ]
   },
 
