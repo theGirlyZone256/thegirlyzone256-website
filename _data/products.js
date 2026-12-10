@@ -810,6 +810,17 @@ const rawProducts = [
       ["Obsidian Blue", "#2e3549", ["03"]]
     ]
   },
+ {
+    id: 67,
+    title: "Sunny Bloom Flare Dress",
+    desc: "Soft, light, breathable fabric that stays cool all day.",
+    price: 55000,
+    taxonomy: ["dresses", "long-dresses"],
+    vibes: [["free", "elegant"], ["casual", "vacation", "party"]],
+    colors: [
+      ["Floral White", "#e9eeea", ["00", "01", "02", "03", "04"]]
+    ]
+  }, 
 
 
 ];
