@@ -55,7 +55,7 @@ const rawProducts = [
     id: 5,
     title: "Halter Neck Ruffle Dress",
     desc: "Light, soft cotton that feels cool and flowy.",
-    pinned: 1,
+    pinned: 2,
     price: 45000,
     taxonomy: ["dresses", "short-dresses"],
     vibes: [["elegant", "romantic", "free"], ["casual", "vacation", "party", "date"]],
@@ -612,7 +612,7 @@ const rawProducts = [
     id: 52,
     title: "The Radiant Sunflower Maxi",
     desc: "Sun-kissed floral maxi dress cut in an airy, ankle-grazing silhouette for effortless warm-weather wear.",
-    pinned: 2,
+    pinned: 3,
     price: 35000,
     taxonomy: ["dresses", "long-dresses"],
     vibes: [["elegant", "free"], ["casual", "party", "vacation"]],
@@ -800,7 +800,6 @@ const rawProducts = [
     desc: "Soft quilted faux leather with sparkling chains for classy elegance.",
     price: 50000,
     taxonomy: ["bags", "hand-bag"],
-    pinned: true,
     vibes: [["free"], ["date", "casual"]],
     sizes: ["S"],
     colors: [
@@ -826,6 +825,7 @@ const rawProducts = [
     title: "MISS ALITA Hand-bag",
     desc: "Classy crafted leather bags for your daily-exclusive occasions.",
     price: 70000,
+    pinned: 1,
     taxonomy: ["bags", "hand-bag"],
     vibes: [["free", "smart", "elegant"], ["office", "casual", "party"]],
     colors: [
