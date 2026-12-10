@@ -821,6 +821,19 @@ const rawProducts = [
       ["Floral White", "#e9eeea", ["00", "01", "02", "03", "04"]]
     ]
   }, 
+   {
+    id: 68,
+    title: "MISS ALITA Hand-bag",
+    desc: "Classy crafted leather bags for your daily-exclusive occasions.",
+    price: 70000,
+    taxonomy: ["bags", "hand-bag"],
+    vibes: [["free", "smart", "elegant"], ["office", "casual", "party"]],
+    colors: [
+      ["Pastel Cream", "#e1d3b7", ["00", "04", "07"]],
+      ["Brown", "#684524", ["01", "03", "06"]],
+      ["Knight Blue", "#09142f", ["02", "05"]]
+    ]
+  }, 
 
 
 ];
