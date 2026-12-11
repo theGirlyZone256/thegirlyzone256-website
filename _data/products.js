@@ -834,6 +834,18 @@ const rawProducts = [
       ["Knight Blue", "#09142f", ["02", "05"]]
     ]
   }, 
+   {
+    id: 69,
+    title: "Heart-fed Ruffled Maxi Dress",
+    desc: "Airy, soft cotton that flows freely with every step.",
+    price: 35000,
+    taxonomy: ["dresses", "long-dresses"],
+    vibes: [["free", "elegant"], ["casual", "vacation", "party"]],
+    colors: [
+      ["Black", "#121216", ["00", "02", "05", "06"]],
+      ["Red", "#ea1610", ["01", "03", "04"]]
+    ]
+  },
 
 
 ];
